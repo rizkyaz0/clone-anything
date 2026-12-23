@@ -1,0 +1,7 @@
+/* Design tokens first, then base, then one block per section. */
+:root {
+  --bg: #fff;
+  --fg: #111;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); }

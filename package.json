@@ -1,0 +1,22 @@
+{
+  "name": "clone-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Stack-agnostic website cloning toolkit: extract evidence from a live site, rebuild it in any stack, compare the result.",
+  "bin": {
+    "clone-kit": "bin/clone-kit.mjs"
+  },
+  "scripts": {
+    "clone-kit": "node bin/clone-kit.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "pixelmatch": "^8.0.0",
+    "playwright-core": "^1.66.0",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "astro",
+  "name": "Astro",
+  "summary": "Content-first, ships almost no JS by default. Great fit for marketing sites.",
+  "scaffold": { "type": "command", "cmd": ["npm", "create", "astro@latest", "{dir}", "--", "--template", "minimal", "--no-install", "--no-git", "--no-ai", "--yes"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:4321",
+  "check": [["npm", "run", "build"]],
+  "layout": {
+    "components": "src/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/styles/global.css",
+    "entry": "src/pages/index.astro",
+    "pages": "src/pages/<route>.astro"
+  },
+  "notes": [
+    "One .astro component per source section; put interactivity in small <script> blocks or islands only where the source needs it.",
+    "Import src/styles/global.css (and assets/fonts.css) from a shared Layout.astro.",
+    "create-astro requires a recent Node (>= 22.23.4 at time of writing): if scaffolding fails on engine version, upgrade Node or use --stack vite-react.",
+    "Reference assets by public URL (/assets/...)."
+  ]
+}

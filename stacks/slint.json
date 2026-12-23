@@ -1,0 +1,44 @@
+{
+  "id": "slint",
+  "name": "Desktop: Slint (native Rust UI, no webview)",
+  "ui": "native",
+  "desktop": true,
+  "summary": "Native widgets from .slint files. Smallest footprint; a cloned site is only a visual reference.",
+  "scaffold": {
+    "type": "git",
+    "repo": "https://github.com/slint-ui/slint-rust-template"
+  },
+  "install": [],
+  "dev": [
+    "cargo",
+    "run"
+  ],
+  "devUrl": null,
+  "check": [
+    [
+      "cargo",
+      "check"
+    ]
+  ],
+  "requires": [
+    {
+      "bin": "cargo",
+      "hint": "Pasang Rust: https://rustup.rs"
+    }
+  ],
+  "layout": {
+    "components": "ui/*.slint",
+    "assets": "assets",
+    "assetsUrl": "assets",
+    "styles": "ui/ (a global .slint file for colors and sizes)",
+    "entry": "ui/app-window.slint + src/main.rs",
+    "pages": "ui/ (one component per view)"
+  },
+  "notes": [
+    "There is no HTML or CSS: rebuild the layout with Slint elements, using the scan (tokens, sizes, screenshots) as the design reference.",
+    "`clone-kit compare` does not work (no URL); compare screenshots by eye.",
+    "Fonts: import TTF/OTF in .slint; web WOFF2 files must be converted or replaced.",
+    "Check Slint's licence terms before shipping a closed-source app (https://slint.dev).",
+    "Read the AGENTS.md that ships with the template."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "dioxus",
+  "name": "Desktop: Dioxus (React-like UI in Rust)",
+  "ui": "web",
+  "desktop": true,
+  "summary": "RSX components in Rust rendered in a webview, CSS works. Needs the dx CLI to scaffold.",
+  "scaffold": {
+    "type": "command",
+    "cmd": [
+      "dx",
+      "new",
+      "{dir}",
+      "--yes",
+      "--name",
+      "{name}"
+    ],
+    "requires": [
+      {
+        "bin": "dx",
+        "hint": "cargo install dioxus-cli"
+      }
+    ]
+  },
+  "install": [],
+  "dev": [
+    "dx",
+    "serve",
+    "--desktop"
+  ],
+  "web": [
+    "dx",
+    "serve",
+    "--web"
+  ],
+  "devUrl": "http://localhost:8080",
+  "check": [
+    [
+      "cargo",
+      "check"
+    ]
+  ],
+  "requires": [
+    {
+      "bin": "cargo",
+      "hint": "Pasang Rust: https://rustup.rs"
+    },
+    {
+      "bin": "dx",
+      "hint": "cargo install dioxus-cli"
+    }
+  ],
+  "layout": {
+    "components": "src/components",
+    "assets": "assets",
+    "assetsUrl": "/assets",
+    "styles": "assets/main.css",
+    "entry": "src/main.rs",
+    "pages": "src/views (dioxus router)"
+  },
+  "notes": [
+    "Untested in this kit (dx was not available when the profile was written): check what `dx new` generated and correct .clone-kit.json if needed.",
+    "Make sure Cargo.toml has a `desktop` feature before `dx serve --desktop`.",
+    "Reference assets with the asset!() macro."
+  ]
+}

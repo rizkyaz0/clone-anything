@@ -1,0 +1,24 @@
+{
+  "id": "next",
+  "name": "Next.js (App Router) + TypeScript",
+  "summary": "React framework with file-based routing and SSR/SSG. Plain CSS by default (no Tailwind) so styles match the source 1:1.",
+  "scaffold": { "type": "command", "cmd": ["npx", "create-next-app@latest", "{dir}", "--ts", "--app", "--src-dir", "--eslint", "--no-tailwind", "--import-alias", "@/*", "--use-npm", "--skip-install", "--disable-git"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:3000",
+  "check": [["npm", "run", "lint"], ["npm", "run", "build"]],
+  "layout": {
+    "components": "src/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/app/globals.css",
+    "entry": "src/app/page.tsx",
+    "pages": "src/app/<route>/page.tsx"
+  },
+  "notes": [
+    "Mirror source pathnames under src/app. Server components by default; add \"use client\" only for interactive pieces.",
+    "Load fonts with @font-face from assets/fonts.css (generated) rather than next/font, so metrics match the source files exactly.",
+    "Use plain <img>/CSS backgrounds or next/image with explicit width/height from the manifest.",
+    "Remove the create-next-app demo page and default globals before building."
+  ]
+}

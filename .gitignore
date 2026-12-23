@@ -1,0 +1,9 @@
+node_modules/
+target/
+dist/
+release/
+.DS_Store
+*.log
+# Your own work: clones contain other sites' text and assets, so they are not committed by default
+clones/
+projects/

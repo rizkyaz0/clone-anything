@@ -1,0 +1,23 @@
+{
+  "id": "vite-vue",
+  "name": "Vue 3 + Vite + TypeScript",
+  "summary": "Single-file components, fast dev server. Add vue-router for several routes.",
+  "scaffold": { "type": "command", "cmd": ["npm", "create", "vite@latest", "{dir}", "--", "--template", "vue-ts"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:5173",
+  "check": [["npm", "run", "build"]],
+  "layout": {
+    "components": "src/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/style.css",
+    "entry": "src/App.vue",
+    "pages": "src/views (add vue-router for several pages)"
+  },
+  "notes": [
+    "One .vue component per source section; use <script setup lang=\"ts\">.",
+    "Global tokens/reset in src/style.css; component-specific rules in <style scoped>.",
+    "Reference assets by public URL (/assets/...)."
+  ]
+}

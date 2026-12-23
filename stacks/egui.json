@@ -1,0 +1,43 @@
+{
+  "id": "egui",
+  "name": "Desktop: egui / eframe (immediate-mode Rust UI)",
+  "ui": "native",
+  "desktop": true,
+  "summary": "Pure Rust tool-style UI. Good for utilities and internal tools, not for pixel-faithful clones.",
+  "scaffold": {
+    "type": "git",
+    "repo": "https://github.com/emilk/eframe_template"
+  },
+  "install": [],
+  "dev": [
+    "cargo",
+    "run"
+  ],
+  "devUrl": null,
+  "check": [
+    [
+      "cargo",
+      "check"
+    ]
+  ],
+  "requires": [
+    {
+      "bin": "cargo",
+      "hint": "Pasang Rust: https://rustup.rs"
+    }
+  ],
+  "layout": {
+    "components": "src/ (ui functions)",
+    "assets": "assets",
+    "assetsUrl": "assets",
+    "styles": "src/ (egui Style/Visuals)",
+    "entry": "src/app.rs",
+    "pages": "src/ (one module per view)"
+  },
+  "notes": [
+    "Rename the template crate first (fill_template.sh, or edit Cargo.toml, src/main.rs, index.html).",
+    "The template pins its toolchain in rust-toolchain; rustup installs it on first build.",
+    "`clone-kit compare` does not work (no URL). Use the scan only for colors, sizes and content.",
+    "Fonts: egui loads TTF/OTF, not WOFF2."
+  ]
+}

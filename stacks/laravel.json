@@ -1,0 +1,24 @@
+{
+  "id": "laravel",
+  "name": "Laravel + Blade",
+  "summary": "PHP server-rendered pages with Blade components. Good when the clone has to live inside an existing Laravel app.",
+  "scaffold": { "type": "command", "cmd": ["composer", "create-project", "laravel/laravel", "{dir}"] },
+  "install": [["npm", "install"]],
+  "dev": ["php", "artisan", "serve"],
+  "devUrl": "http://127.0.0.1:8000",
+  "check": [["npm", "run", "build"], ["php", "artisan", "route:list"]],
+  "layout": {
+    "components": "resources/views/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "resources/css/app.css",
+    "entry": "resources/views/welcome.blade.php",
+    "pages": "resources/views/<route>.blade.php + routes/web.php"
+  },
+  "notes": [
+    "One Blade component per section (<x-hero />, <x-footer />) and a shared layout component.",
+    "Static CSS is simplest: link public/assets/css/site.css directly; or put it in resources/css/app.css and run npm run build.",
+    "Use {{ asset('assets/image/...') }} for assets. Do not touch any database; the clone is static.",
+    "Requires PHP + Composer on the machine. Do not run migrations; a static clone needs none."
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "tauri-react",
+  "name": "Desktop: Tauri 2 (Rust) + React + TypeScript",
+  "summary": "Recommended. Small native app, Rust backend, web UI: the look of a cloned site carries over almost 1:1.",
+  "ui": "web",
+  "desktop": true,
+  "scaffold": {
+    "type": "command",
+    "cmd": [
+      "npm",
+      "create",
+      "tauri-app@latest",
+      "{dir}",
+      "--",
+      "--template",
+      "react-ts",
+      "--manager",
+      "npm",
+      "--identifier",
+      "com.example.{name}",
+      "--yes"
+    ]
+  },
+  "install": [
+    [
+      "npm",
+      "install"
+    ]
+  ],
+  "dev": [
+    "npm",
+    "run",
+    "tauri",
+    "dev"
+  ],
+  "web": [
+    "npm",
+    "run",
+    "dev"
+  ],
+  "devUrl": "http://localhost:1420",
+  "check": [
+    [
+      "npm",
+      "run",
+      "build"
+    ],
+    [
+      "cargo",
+      "check",
+      "--manifest-path",
+      "src-tauri/Cargo.toml"
+    ]
+  ],
+  "requires": [
+    {
+      "bin": "cargo",
+      "hint": "Pasang Rust: https://rustup.rs"
+    }
+  ],
+  "layout": {
+    "components": "src/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/App.css",
+    "entry": "src/App.tsx",
+    "pages": "src/pages (in-app views; a desktop app has no server routes)",
+    "backend": "src-tauri/src/lib.rs (#[tauri::command] functions)"
+  },
+  "notes": [
+    "Rust lives in src-tauri/ (commands, file system, OS access); the UI is normal web code. Call Rust with invoke() from @tauri-apps/api/core.",
+    "`clone-kit run web` starts only the frontend in a browser (no Rust needed) so `clone-kit compare` can check the look. The native window uses the OS webview (WebKit on macOS), so verify there too.",
+    "Bundle every asset and font locally; never rely on a CDN in a desktop app.",
+    "A website layout is not a desktop layout: set the window size in src-tauri/tauri.conf.json and design for resizing.",
+    "macOS also needs Xcode Command Line Tools (xcode-select --install). Windows needs the MSVC build tools and WebView2; Linux needs the webkit2gtk packages (see https://tauri.app/start/prerequisites/)."
+  ]
+}

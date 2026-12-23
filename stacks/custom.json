@@ -1,0 +1,22 @@
+{
+  "id": "custom",
+  "name": "Custom / any other stack",
+  "summary": "Rails, Django, Flask, Hugo, Jekyll, Angular, Qwik, WordPress theme, .NET… Scaffold it yourself, then fill in .clone-kit.json.",
+  "scaffold": { "type": "none" },
+  "install": [],
+  "dev": ["TODO", "start", "command"],
+  "devUrl": "http://localhost:3000",
+  "check": [],
+  "layout": {
+    "components": "TODO: where reusable section templates/components live",
+    "assets": "TODO: public/static folder on disk",
+    "assetsUrl": "/assets",
+    "styles": "TODO: main stylesheet",
+    "entry": "TODO: home page template",
+    "pages": "TODO: where other routes live"
+  },
+  "notes": [
+    "After scaffolding the project in app/, edit app/.clone-kit.json: set dev, devUrl, check and the layout paths. clone-kit run/compare/sync-assets then work for your stack.",
+    "Follow the framework's own conventions for components, routing and static assets."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "nuxt",
+  "name": "Nuxt (Vue)",
+  "summary": "Vue meta-framework with file-based routing.",
+  "scaffold": { "type": "command", "cmd": ["npx", "nuxi@latest", "init", "{dir}", "--no-install", "--no-gitInit", "--packageManager=npm"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:3000",
+  "check": [["npm", "run", "build"]],
+  "layout": {
+    "components": "app/components (or components/ on Nuxt 3)",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "assets/css/main.css (register under css: [] in nuxt.config)",
+    "entry": "app/app.vue (or app.vue on Nuxt 3)",
+    "pages": "app/pages/<route>.vue (or pages/ on Nuxt 3)"
+  },
+  "notes": [
+    "Inspect the generated folder first: Nuxt 4 uses an app/ directory, Nuxt 3 does not. Follow what nuxi generated.",
+    "One component per source section; register global CSS and assets/fonts.css in nuxt.config.ts.",
+    "Reference assets by public URL (/assets/...)."
+  ]
+}

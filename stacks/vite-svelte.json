@@ -1,0 +1,23 @@
+{
+  "id": "vite-svelte",
+  "name": "Svelte + Vite + TypeScript",
+  "summary": "Compiler-based, tiny runtime. Good for animation-heavy pages.",
+  "scaffold": { "type": "command", "cmd": ["npm", "create", "vite@latest", "{dir}", "--", "--template", "svelte-ts"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:5173",
+  "check": [["npm", "run", "check"], ["npm", "run", "build"]],
+  "layout": {
+    "components": "src/lib",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/app.css",
+    "entry": "src/App.svelte",
+    "pages": "src/App.svelte (add a router such as svelte-spa-router, or use SvelteKit, for several pages)"
+  },
+  "notes": [
+    "One .svelte component per source section under src/lib.",
+    "Global tokens in src/app.css; scoped <style> per component.",
+    "Reference assets by public URL (/assets/...)."
+  ]
+}

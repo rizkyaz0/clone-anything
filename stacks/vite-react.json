@@ -1,0 +1,24 @@
+{
+  "id": "vite-react",
+  "name": "React + Vite + TypeScript",
+  "summary": "Single-page React app, fast dev server. Add react-router-dom for several routes.",
+  "scaffold": { "type": "command", "cmd": ["npm", "create", "vite@latest", "{dir}", "--", "--template", "react-ts"] },
+  "install": [["npm", "install"]],
+  "dev": ["npm", "run", "dev"],
+  "devUrl": "http://localhost:5173",
+  "check": [["npm", "run", "build"]],
+  "layout": {
+    "components": "src/components",
+    "assets": "public/assets",
+    "assetsUrl": "/assets",
+    "styles": "src/index.css",
+    "entry": "src/App.tsx",
+    "pages": "src/pages (add react-router-dom when the source has several pages)"
+  },
+  "notes": [
+    "One component per source section (src/components/<Section>.tsx) plus shared primitives (Button, Container, Heading).",
+    "Tokens go in :root custom properties in src/index.css; keep CSS in plain files or CSS Modules unless the project already uses something else.",
+    "Reference assets by their public URL (/assets/...), not by importing, so asset-map.json stays valid.",
+    "Delete the Vite demo content (App.css, logo assets) before building."
+  ]
+}

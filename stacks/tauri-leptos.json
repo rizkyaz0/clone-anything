@@ -1,0 +1,75 @@
+{
+  "id": "tauri-leptos",
+  "name": "Desktop: Tauri 2 + Leptos (UI written in Rust)",
+  "ui": "web",
+  "desktop": true,
+  "summary": "Both backend and UI in Rust (compiled to WebAssembly); CSS still works.",
+  "scaffold": {
+    "type": "command",
+    "cmd": [
+      "npm",
+      "create",
+      "tauri-app@latest",
+      "{dir}",
+      "--",
+      "--template",
+      "leptos",
+      "--manager",
+      "cargo",
+      "--identifier",
+      "com.example.{name}",
+      "--yes"
+    ]
+  },
+  "install": [],
+  "dev": [
+    "cargo",
+    "tauri",
+    "dev"
+  ],
+  "web": [
+    "trunk",
+    "serve"
+  ],
+  "devUrl": "http://localhost:1420",
+  "check": [
+    [
+      "cargo",
+      "check",
+      "--workspace"
+    ],
+    [
+      "trunk",
+      "build"
+    ]
+  ],
+  "requires": [
+    {
+      "bin": "cargo",
+      "hint": "Pasang Rust: https://rustup.rs"
+    },
+    {
+      "bin": "trunk",
+      "hint": "cargo install trunk && rustup target add wasm32-unknown-unknown"
+    },
+    {
+      "bin": "cargo-tauri",
+      "hint": "cargo install tauri-cli"
+    }
+  ],
+  "layout": {
+    "components": "src/ (Leptos components)",
+    "assets": "public/assets",
+    "assetsUrl": "/public/assets",
+    "styles": "styles.css",
+    "entry": "src/app.rs",
+    "pages": "src/ (in-app views)",
+    "backend": "src-tauri/src/lib.rs"
+  },
+  "notes": [
+    "UI is Leptos (view! macro) in src/; desktop code is in src-tauri/.",
+    "Check how index.html copies public/ with Trunk before referencing assets (data-trunk directives).",
+    "Bundle assets and fonts locally.",
+    "macOS also needs Xcode Command Line Tools (xcode-select --install). Windows needs the MSVC build tools and WebView2; Linux needs the webkit2gtk packages (see https://tauri.app/start/prerequisites/)."
+  ]
+}
